@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depression Among Young Adults in Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#f6f8fc;color:#111827;line-height:1.7}
+header{position:fixed;top:0;width:100%;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:20px 60px;border-bottom:1px solid #e5e7eb;z-index:1000}
+.logo{font-size:28px;font-weight:800;letter-spacing:1px}
+nav a{text-decoration:none;color:#374151;margin-left:28px;font-size:15px;font-weight:500;transition:.3s}
+nav a:hover{color:#4f46e5}
+.hero{min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:120px 30px;background:linear-gradient(to bottom,#fff,#eef2ff)}
+.hero-content{max-width:1100px}
+.hero h1{font-size:72px;line-height:1.05;margin-bottom:25px;font-weight:800}
+.hero p{font-size:20px;color:#4b5563;max-width:850px;margin:auto}
+.hero-tag{margin-top:35px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#6b7280}
+section{padding:110px 80px}
+.section-title{font-size:48px;margin-bottom:18px;font-weight:800}
+.section-subtitle{max-width:950px;color:#6b7280;font-size:18px;margin-bottom:55px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:35px}
+.card{background:white;border-radius:28px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.06);transition:.4s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:340px;object-fit:cover;cursor:pointer;transition:.4s}
+.card img:hover{transform:scale(1.02)}
+.card-content{padding:30px}
+.card-content h3{font-size:30px;margin-bottom:12px}
+.card-content p{color:#4b5563}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.overview-card{background:white;padding:45px;border-radius:28px;box-shadow:0 15px 35px rgba(0,0,0,.05)}
+.overview-card h3{font-size:32px;margin-bottom:20px}
+.quote-box{background:#111827;color:white;padding:65px;border-radius:35px}
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:35px}
+.quote-card{background:rgba(255,255,255,.08);padding:28px;border-radius:20px;color:#e5e7eb;font-style:italic}
+.hmw{background:white;padding:55px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.hmw li{margin-bottom:24px;font-size:18px;color:#374151}
+.solution{background:linear-gradient(135deg,#111827,#1e293b);color:white;padding:75px;border-radius:35px}
+.solution h2{font-size:58px;margin-bottom:20px}
+.solution p{color:#d1d5db;font-size:18px;margin-bottom:20px}
+.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;margin-top:50px}
+.curriculum-card{background:rgba(255,255,255,.08);padding:32px;border-radius:24px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);transition:.4s}
+.curriculum-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.12)}
+.curriculum-card h3{font-size:24px;margin-bottom:15px}
+.curriculum-card p{color:#d1d5db;margin-bottom:25px}
+.curriculum-card a{text-decoration:none;background:linear-gradient(to right,#818cf8,#6366f1);padding:12px 22px;border-radius:12px;color:white;font-weight:600;display:inline-block;transition:.3s}
+.curriculum-card a:hover{transform:scale(1.05)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.team-card{background:white;padding:38px;border-radius:24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.05);font-size:22px;font-weight:600}
+.prototype-card img{height:auto}
+footer{text-align:center;padding:60px 20px;color:#6b7280;font-size:14px}
+.modal{display:none;position:fixed;z-index:2000;padding-top:70px;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.92)}
+.modal img{display:block;margin:auto;max-width:90%;max-height:88%;border-radius:12px}
+.close{position:absolute;top:25px;right:40px;font-size:50px;color:white;cursor:pointer}
+@media(max-width:900px){header{padding:18px 20px;flex-direction:column}.hero h1{font-size:46px}section{padding:90px 24px}.overview{grid-template-columns:1fr}nav{margin-top:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">THE ITERATORS</div>
+<nav>
+<a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#methodology">Methodology</a>
+<a href="#interviews">Interviews</a>
+<a href="#hmw">How Might We</a>
+<a href="#prototype">Prototype</a>
+<a href="#solution">Final Solution</a>
+<a href="#team">Team</a>
+</nav>
+</header>
+<section class="hero">
+<div class="hero-content">
+<h1>Depression Among Young Adults in Hyderabad</h1>
+<p>A formal design thinking research project exploring academic stress, emotional burnout, loneliness, social comparison, anxiety, and mental-health struggles experienced by young adults in Hyderabad.</p>
+<div class="hero-tag">Design Thinking Project • Human-Centered Research • THE ITERATORS</div>
+</div>
+</section>
+<section id="about">
+<h2 class="section-title">Project Overview</h2>
+<p class="section-subtitle">This project investigates how emotional stress, academic pressure, burnout, social expectations, and lack of emotional support contribute to depression among young adults. The research was conducted using empathy-based design thinking methodologies.</p>
+<div class="overview">
+<div class="overview-card"><h3>Problem Statement</h3><p>Young adults in Hyderabad experience emotional exhaustion, loneliness, stress, burnout, and depression due to academic competition, social pressure, overthinking, career uncertainty, and emotional isolation.</p></div>
+<div class="overview-card"><h3>Research Objective</h3><p>The objective of this project is to identify behavioral patterns, emotional triggers, and root causes while exploring long-term emotional wellbeing solutions through human-centered research.</p></div>
+</div>
+</section>
+<section id="research">
+<h2 class="section-title">Research & Analysis</h2>
+<p class="section-subtitle">The following frameworks and visual analyses were developed during the design thinking process.</p>
+<div class="grid">
+<div class="card"><img src="poster.jpg" onclick="openModal(this.src)"><div class="card-content"><h3>Project Poster</h3><p>Research introduction and emotional overview of depression among young adults in Hyderabad.</p></div></div>
+<div class="card"><img src="problemstatement.png" onclick="openModal(this.src)"><div class="card-content"><h3>Problem Statement Canvas</h3><p>Structured analysis identifying emotional, social, and academic challenges affecting youth.</p></div></div>
+<div class="card"><img src="rootcause.png" onclick="openModal(this.src)"><div class="card-content"><h3>Root Cause Analysis</h3><p>Detailed breakdown of academic pressure, isolation, emotional suppression, and social comparison.</p></div></div>
+<div class="card"><img src="empathy.png" onclick="openModal(this.src)"><div class="card-content"><h3>Empathy Map</h3><p>Representation of user thoughts, fears, emotions, frustrations, and coping behaviors.</p></div></div>
+<div class="card"><img src="journeymap.jpeg" onclick="openModal(this.src)"><div class="card-content"><h3>Journey Map</h3><p>Behavioral and emotional transitions experienced during stressful academic periods.</p></div></div>
+</div>
+</section>
+<section id="methodology">
+<h2 class="section-title">Research Methodology</h2>
+<p class="section-subtitle">The project followed a structured design thinking workflow involving empathy interviews, persona development, ideation, root cause analysis, and emotional behavior mapping.</p>
+<div class="overview">
+<div class="overview-card"><h3>Empathy Interviews</h3><p>Young adults were interviewed to understand emotional stress, social pressure, loneliness, and burnout patterns.</p></div>
+<div class="overview-card"><h3>Design Thinking Tools</h3><p>Journey maps, empathy maps, root cause analysis, brainstorming frameworks, and “How Might We” ideation methods were used.</p></div>
+</div>
+</section>
+<section id="interviews">
+<div class="quote-box">
+<h2 class="section-title" style="color:white">Interview Insights</h2>
+<div class="quote-grid">
+<div class="quote-card">“I feel lonely even when I’m surrounded by people.”</div>
+<div class="quote-card">“Academic pressure makes me feel emotionally exhausted.”</div>
+<div class="quote-card">“Social media constantly makes me compare myself.”</div>
+<div class="quote-card">“I wish there were safe spaces where people wouldn’t judge.”</div>
+<div class="quote-card">“Everyone says stress is normal, but nobody understands.”</div>
+<div class="quote-card">“Sometimes I just want someone to listen.”</div>
+</div>
+</div>
+</section>
+<section id="methodology-extra">
+<h2 class="section-title">735 Method & Ideation</h2>
+<p class="section-subtitle">The 735 brainstorming framework and structured ideation sheets were used to rapidly generate multiple emotional wellbeing interventions, support-system concepts, and preventive mental-health solutions.</p>
+<div class="overview">
+<div class="overview-card">
+<h3>735 Brainstorming Method</h3>
+<p>The team explored multiple possible interventions including anonymous support systems, emotional wellbeing spaces, stress-management tools, peer-support communities, and emotional education programs through rapid collaborative ideation methods.</p>
+</div>
+<div class="overview-card">
+<h3>Research Documentation & Data Sheets</h3>
+<p>Excel sheets and structured documentation frameworks were used to organize interview observations, emotional patterns, behavioral trends, user pain points, and design-thinking insights collected during the research process.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:40px;">
+<div class="card-content">
+<h3>Research Excel Documentation</h3>
+<p>
+Detailed spreadsheet documentation containing emotional observations,
+interview analysis, categorization systems, behavioral trends,
+and research findings collected throughout the design thinking process.
+</p>
+
+<br>
+
+<a href="ResearchDocumentation.pdf" target="_blank" style="text-decoration:none; background:linear-gradient(to right,#6366f1,#4f46e5); color:white; padding:14px 24px; border-radius:12px; font-weight:600; display:inline-block;">
+View Full Documentation
+</a>
+
+</div>
+</div>
+</section>
+<section id="prototype">
+<h2 class="section-title">Prototype Exploration</h2>
+<p class="section-subtitle">SafeSpace was conceptualized as an anonymous emotional support platform designed to provide safe conversations, emotional tracking, and wellbeing resources for young adults.</p>
+<div class="card prototype-card">
+<img src="SafeSpacePrototype.jpeg" onclick="openModal(this.src)">
+<div class="card-content">
+<h3>SafeSpace — Anonymous Chat & Support</h3>
+<p>The prototype focuses on anonymous peer support, emotional wellbeing resources, mood tracking, journaling, and non-judgmental communication spaces for emotionally struggling youth.</p>
+</div>
+</div>
+</section>
+<section id="hmw">
+<h2 class="section-title">How Might We...</h2>
+<p class="section-subtitle">These opportunity areas were derived after analyzing emotional pain points and behavioral patterns.</p>
+<div class="hmw">
+<ol>
+<li>How might we create safe emotional discussion spaces for young adults in Hyderabad?</li>
+<li>How might we provide affordable mental health support systems during emotional struggles?</li>
+<li>How might we reduce emotional isolation and loneliness among youth?</li>
+<li>How might we help students manage stress, burnout, and anxiety effectively?</li>
+<li>How might we improve emotional awareness and reduce mental-health stigma?</li>
+</ol>
+</div>
+</section>
+<section id="curriculum-overview">
+<h2 class="section-title">Final Solution</h2>
+<p class="section-subtitle" style="font-size:15px; max-width:750px;">Human Development & Wellbeing Program — A structured emotional education and life-readiness curriculum designed for students from Grade 5 through College.</p>
+
+<h2 class="section-title" style="margin-top:70px;">Introduction</h2>
+<p class="section-subtitle">
+Modern education systems primarily focus on academic performance while often overlooking emotional development, self-awareness, stress management, and interpersonal skills. Students today face increasing levels of academic pressure, burnout, anxiety, loneliness, unhealthy comparison, social media overstimulation, emotional suppression, and uncertainty about adulthood. Despite this, emotional education is rarely taught in a structured or developmentally appropriate way.
+</p>
+
+<div class="overview">
+
+<div class="overview-card">
+<h3>Human Development & Wellbeing Program</h3>
+<p>
+The Human Development & Wellbeing Program was designed as a long-term emotional education curriculum integrated into schools and colleges to help students gradually build emotional intelligence, resilience, coping systems, communication abilities, and life readiness skills alongside academics.
+
+Rather than functioning like a traditional subject, the curriculum focuses on practical emotional learning through activities, discussions, simulations, reflection exercises, films, storytelling, roleplay, and psychologically informed workshops.
+
+</p>
+</div>
+
+<div class="overview-card">
+<h3>How The Curriculum Works</h3>
+<p>
+The curriculum is designed developmentally, meaning each stage introduces emotional concepts appropriate for the student's age and maturity level.
+
+<br><br>
+
+<b>Grades 5–7:</b><br>
+Students are introduced to emotional awareness, empathy, kindness, friendships, communication, confidence, and understanding emotions through simple activities and reflection exercises.
+
+<br><br>
+
+<b>Grades 8–10:</b><br>
+The curriculum begins addressing peer pressure, academic stress, self-esteem, emotional regulation, social comparison, identity development, and emotional resilience through guided discussions, workshops, and interactive learning.
+
+<br><br>
+
+<b>Grades 11–12:</b><br>
+Students explore deeper emotional topics such as burnout, anxiety, relationships, self-worth, uncertainty about the future, digital overstimulation, and emotional coping systems through simulations, films, reflective exercises, and guest sessions.
+
+<br><br>
+
+<b>College Curriculum:</b><br>
+The college-level program functions as an immersive semester curriculum focused on preparing students emotionally for adulthood, independence, workplace stress, communication challenges, relationships, decision-making, and real-world emotional survival.
+
+</p>
+</div>
+
+</div>
+</section>
+<section id="solution">
+<h2 class="section-title">Final Solution</h2>
+<p class="section-subtitle">The final proposed solution focuses on implementing emotional wellbeing education and life-readiness programs across school and college systems.</p>
+<div class="solution">
+<h2>Human Development & Wellbeing Program</h2>
+<p>A structured emotional wellbeing curriculum designed for students from Grade 5 through College, integrating emotional awareness, resilience, stress management, self-esteem, communication, and life-readiness education.</p>
+<div class="curriculum-grid">
+<div class="curriculum-card"><h3>Grade 5 Handbook</h3><p>Early emotional awareness and empathy development.</p><a href="https://drive.google.com/file/d/1z21Kxg1ghzTy5HcJ95chyljB5x6jub8_/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 6 Handbook</h3><p>Confidence building and emotional reflection activities.</p><a href="https://drive.google.com/file/d/1G5OQDP7DtvgoPiq2EoS01dDFglcsLCSo/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 7 Handbook</h3><p>Social understanding and communication awareness.</p><a href="https://drive.google.com/file/d/1rw6xYXWYCKI9DdG1E9p3-HFL7wG7MVCe/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 8 Handbook</h3><p>Managing pressure, self-esteem, and resilience.</p><a href="https://drive.google.com/file/d/1qi4WDjqzm3h_n697LaOqp4FgVaIrBguA/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 9 Handbook</h3><p>Identity development and emotional coping systems.</p><a href="https://drive.google.com/file/d/1_wBSmhTtyXzdtshmvsCSo1eMIN2_ZO3e/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 10 Handbook</h3><p>Academic pressure and stress-management learning.</p><a href="https://drive.google.com/file/d/18xQDU7C7KxQZg7EH8b8CXbiS3gieNBHz/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 11 Handbook</h3><p>Burnout, anxiety, and future-readiness guidance.</p><a href="https://drive.google.com/file/d/1NwmOZLLjI_0P_MznvE-1162VR_VdReIC/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>Grade 12 Handbook</h3><p>Transition to adulthood and emotional preparedness.</p><a href="https://drive.google.com/file/d/1njzfxi2u4laRja4PUI0P9LM4F16Ynwkx/view" target="_blank">Open Handbook</a></div>
+<div class="curriculum-card"><h3>College Curriculum</h3><p>Life-readiness and long-term emotional wellbeing curriculum.</p><a href="https://drive.google.com/file/d/1HRcFstt6EMtpACSB_qtFwinkQv2H5neP/view" target="_blank">Open Curriculum</a></div>
+</div>
+</div>
+</section>
+<section id="team">
+<h2 class="section-title">Research Team</h2>
+<p class="section-subtitle">Conducted by THE ITERATORS as part of a formal Design Thinking research project.</p>
+<div class="team-grid">
+<div class="team-card">S. Hari Reddy</div>
+<div class="team-card">Reyansh Chamakura</div>
+<div class="team-card">Sameeksha Reddy</div>
+<div class="team-card">Preethi U</div>
+<div class="team-card">Aditya</div>
+<div class="team-card">Rithika</div>
+<div class="team-card">Eshitha</div>
+</div>
+</section>
+<footer>
+Depression Among Young Adults in Hyderabad • Design Thinking Project • THE ITERATORS
+</footer>
+<div id="imgModal" class="modal"><span class="close" onclick="closeModal()">&times;</span><img id="modalImg"></div>
+<script>
+function openModal(src){document.getElementById('imgModal').style.display='block';document.getElementById('modalImg').src=src}
+function closeModal(){document.getElementById('imgModal').style.display='none'}
+window.onclick=function(e){const modal=document.getElementById('imgModal');if(e.target==modal){modal.style.display='none'}}
+</script>
+</body>
+</html>
